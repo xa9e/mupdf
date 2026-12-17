@@ -185,7 +185,7 @@ create_resource_name(fz_context *ctx, pdf_sanitize_processor *p, pdf_obj *key, c
 	pdf_obj *res = pdf_dict_get(ctx, p->new_rstack->resources, key);
 	if (!res)
 		res = pdf_dict_put_dict(ctx, p->new_rstack->resources, key, 8);
-	for (i = *idx; i < 65536; ++i)
+	for (i = fz_maxi(*idx, 1); i < 65536; ++i)
 	{
 		fz_snprintf(buf, len, "%s%d", prefix, i);
 		if (!pdf_dict_gets(ctx, res, buf))
